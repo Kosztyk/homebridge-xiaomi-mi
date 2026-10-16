@@ -3,15 +3,15 @@
 # Xiaomi Mi
 
 [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-[![homebridge-miot](https://badgen.net/npm/v/homebridge-miot?icon=npm)](https://www.npmjs.com/package/homebridge-miot)
-[![mit-license](https://badgen.net/npm/license/lodash)](https://github.com/merdok/homebridge-miot/blob/master/LICENSE)
-[![follow-me-on-twitter](https://badgen.net/badge/icon/twitter?icon=twitter&label=merdok_dev)](https://twitter.com/merdok_dev)
-[![join-discord](https://badgen.net/badge/icon/discord?icon=discord&label=homebridge-miot)](https://discord.gg/c9AWNESQMg)
+[![homebridge-xiaomi-mi](https://badgen.net/npm/v/homebridge-xiaomi-mi?icon=npm)](https://www.npmjs.com/package/homebridge-xiaomi-mi)
+[![mit-license](https://badgen.net/npm/license/homebridge-xiaomi-mi)](https://github.com/Kosztyk/homebridge-miot/blob/main/LICENSE)
 
 </span>
 
 `homebridge-xiaomi-mi` is a Xiaomi Mi Homebridge plugin for homebridge which allows you to control any device supporting the miot protocol from Xiaomi!  
 The goal is to add Homekit support to miot devices and make them fully controllable from the native Homekit iOS app and Siri.
+
+**Maintainer:** [Kosztyk](https://github.com/Kosztyk) · **Repository:** [Kosztyk/homebridge-miot](https://github.com/Kosztyk/homebridge-miot). This fork is based on the original [homebridge-miot](https://github.com/merdok/homebridge-miot) by merdok; its upstream attribution and MIT license are preserved.
 
 #### Feedback and contribution is helpful and will improve the plugin!
 #### If your device is not supported please create a request and specify the device model and type.
@@ -355,7 +355,7 @@ miot cloud set-props '[{"siid":2,"piid":2,"value":1,"did":"<DID>"}]'
 
 ## Mapping Device Functions to HomeKit
 
-The `homebridge-miot` plugin uses various HomeKit elements to enable the control of MIoT devices. Since HomeKit does not natively support all device types, certain functionalities are mapped as follows:
+The `homebridge-xiaomi-mi` plugin uses various HomeKit elements to enable the control of MIoT devices. Since HomeKit does not natively support all device types, certain functionalities are mapped as follows:
 
 - **Time Control:** For devices like air fryers, the cooking time is represented as a dimmable light switch. The "brightness" level corresponds to the duration in minutes. For example, setting the light to 50% brightness would represent 50 minutes of cooking time.
 

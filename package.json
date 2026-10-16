@@ -1,7 +1,7 @@
 {
   "name": "homebridge-xiaomi-mi",
   "displayName": "Xiaomi Mi",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Homebridge plugin for Xiaomi Mi devices supporting the MIoT protocol",
   "main": "index.js",
   "engines": {
@@ -43,11 +43,7 @@
     "light",
     "yeelink"
   ],
-  "author": "merdok",
-  "funding": {
-    "type": "paypal",
-    "url": "https://paypal.me/merdokdev"
-  },
+  "author": "Kosztyk",
   "license": "MIT",
   "dependencies": {
     "@homebridge/plugin-ui-utils": "^0.0.19",
@@ -60,13 +56,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kosztyk/homebridge-xiaomi-mi.git"
+    "url": "git+https://github.com/Kosztyk/homebridge-miot.git"
   },
   "bugs": {
-    "url": "https://github.com/Kosztyk/homebridge-xiaomi-mi/issues"
+    "url": "https://github.com/Kosztyk/homebridge-miot/issues"
   },
-  "homepage": "https://github.com/Kosztyk/homebridge-xiaomi-mi#readme",
+  "homepage": "https://github.com/Kosztyk/homebridge-miot#readme",
   "bin": {
     "xiaomi-mi": "./cli/index.js"
-  }
+  },
+  "contributors": [
+    {
+      "name": "merdok",
+      "url": "https://github.com/merdok",
+      "note": "Original homebridge-miot author"
+    }
+  ]
 }

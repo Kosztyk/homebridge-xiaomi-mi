@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.20] - 2026-10-16
+
+### Changed
+- Update package author/owner attribution to Kosztyk.
+- Correct GitHub repository, issues, and homepage metadata to Kosztyk/homebridge-miot.
+- Update README package badges and maintainer attribution, preserving original upstream credit.
+- Bump plugin version without changing device functionality.
+
 ## 1.0.9
 
 - Keep robot vacuum accessories on the vacuum/robot-cleaner layout by default.
