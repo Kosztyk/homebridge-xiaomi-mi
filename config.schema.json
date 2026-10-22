@@ -37,23 +37,19 @@
           "forceMiCloud": {
             "title": "Force MiCloud connection",
             "description": "Use MiCloud instead of local connection even for devices that do not require it.",
-            "type": "boolean",
-            "required": false
+            "type": "boolean"
           },
           "timeout": {
             "title": "Request timeout",
             "description": "Request timeout in milliseconds. Has to be less or equal to the pollingInterval.",
-            "type": "number",
-            "required": false
+            "type": "number"
           },
           "useCachedSession": {
             "title": "Use cached MiCloud session",
             "description": "Use the cached session to connect to MiCloud. Use the Ui to create/update the session.",
-            "type": "boolean",
-            "required": false
+            "type": "boolean"
           }
         },
-        "required": false,
         "dependencies": {
           "username": [
             "country"
@@ -66,7 +62,6 @@
       "devices": {
         "title": "Devices",
         "type": "array",
-        "required": true,
         "items": {
           "type": "object",
           "properties": {
@@ -75,52 +70,44 @@
               "description": "The name of the device.",
               "type": "string",
               "default": "Xiaomi Mi device",
-              "minLength": 1,
-              "required": true
+              "minLength": 1
             },
             "ip": {
               "title": "Device ip address",
               "description": "The ip address of the device.",
               "type": "string",
-              "format": "ipv4",
-              "required": true
+              "format": "ipv4"
             },
             "token": {
               "title": "Device token",
               "description": "The token of the device.",
-              "type": "string",
-              "required": true
+              "type": "string"
             },
             "deviceId": {
               "title": "Device id",
               "description": "The unique device id of the device. Required for MiCloud devices.",
-              "type": "string",
-              "required": false
+              "type": "string"
             },
             "model": {
               "title": "The device model",
               "description": "The model of the device. Should only be specified when certain about the device model. If specified then the accessory will be created instantly without the need to first discover and identify the device.",
-              "type": "string",
-              "required": false
+              "type": "string"
             },
             "prefsDir": {
               "title": "Prefs directory",
               "description": "The location where to store device information. Default is: ~/.homebridge/.xiaomiMiot",
-              "type": "string",
-              "required": false
+              "type": "string"
             },
             "pollingInterval": {
               "title": "Background polling interval",
               "description": "How often to check the status of the device in seconds.",
               "type": "number",
-              "default": 10,
-              "required": false
+              "default": 10
             },
             "propertyChunkSize": {
               "title": "Property sync chunk size",
               "description": "Size of a property chunk when syncing properties with the device. A lower value might reduce the load on the device. Range 1-14.",
-              "type": "number",
-              "required": false
+              "type": "number"
             },
             "deepDebugLog": {
               "title": "Enable deep debug log",
@@ -169,23 +156,19 @@
                 "forceMiCloud": {
                   "title": "Force MiCloud connection",
                   "description": "Use MiCloud instead of local connection even for devices that do not require it.",
-                  "type": "boolean",
-                  "required": false
+                  "type": "boolean"
                 },
                 "timeout": {
                   "title": "Request timeout",
                   "description": "Request timeout in milliseconds. Has to be less or equal to the pollingInterval.",
-                  "type": "number",
-                  "required": false
+                  "type": "number"
                 },
                 "useCachedSession": {
                   "title": "Use cached MiCloud session",
                   "description": "Use the cached session to connect to MiCloud. Use the Ui to create/update the session.",
-                  "type": "boolean",
-                  "required": false
+                  "type": "boolean"
                 }
               },
-              "required": false,
               "dependencies": {
                 "username": [
                   "country"
@@ -198,70 +181,60 @@
             "customAccessory": {
               "title": "Use custom accessory",
               "description": "Creates a custom empty accessory for the device which can be manually populated with services. Requires actionButtons, propertyControl or propertyMonitor to be set.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "onlyMainService": {
               "title": "Show only the main accessory service",
               "description": "Only the main accessory service will be created without any additional services. Useful when wanting to have a clean layout. actionButtons, propertyControl or propertyMonitor can be used to manually add services.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "buzzerControl": {
               "title": "Buzzer control service",
               "description": "Whether to show buzzer control buttons.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "ledControl": {
               "title": "Led control service",
               "description": "Whether to show led control buttons.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "childLockControl": {
               "title": "Child lock control service",
               "description": "Whether the child lock control service is enabled.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "modeControl": {
               "title": "Mode control service",
               "description": "Show mode switches which allow to change the device mode.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "vacuumExtraControls": {
               "title": "Robot vacuum extra controls",
               "description": "Show extra robot vacuum controls such as pause, resume, return to dock, suction level, cleaning mode and breakpoint resume when supported.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "vacuumSuctionControl": {
               "title": "Robot vacuum suction control",
               "description": "Show suction level controls when the robot vacuum supports vacuum:suction-level.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "vacuumSweepTypeControl": {
               "title": "Robot vacuum cleaning mode control",
               "description": "Show cleaning mode controls when the robot vacuum supports vacuum:sweep-type.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "vacuumBreakpointResumeControl": {
               "title": "Robot vacuum breakpoint resume control",
               "description": "Show breakpoint resume control when the robot vacuum supports vacuum:sweep-break-switch.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "suppressAutoServiceCreation": {
               "title": "Suppress auto service creation",
@@ -275,8 +248,7 @@
                   "relativeHumidity",
                   "illumination"
                 ]
-              },
-              "required": false
+              }
             },
             "actionButtons": {
               "title": "Action buttons",
@@ -286,25 +258,24 @@
                 "properties": {
                   "action": {
                     "title": "action",
-                    "type": "string",
-                    "required": true
+                    "type": "string"
                   },
                   "name": {
                     "title": "name",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "params": {
                     "title": "params",
                     "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "required": false
+                    }
                   }
-                }
-              },
-              "required": false
+                },
+                "required": [
+                  "action"
+                ]
+              }
             },
             "methodButtons": {
               "title": "Method buttons",
@@ -314,25 +285,24 @@
                 "properties": {
                   "method": {
                     "title": "method",
-                    "type": "string",
-                    "required": true
+                    "type": "string"
                   },
                   "name": {
                     "title": "name",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "params": {
                     "title": "params",
                     "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "required": false
+                    }
                   }
-                }
-              },
-              "required": false
+                },
+                "required": [
+                  "method"
+                ]
+              }
             },
             "propertyControl": {
               "title": "Property control",
@@ -342,37 +312,33 @@
                 "properties": {
                   "property": {
                     "title": "property",
-                    "type": "string",
-                    "required": true
+                    "type": "string"
                   },
                   "name": {
                     "title": "name",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "value": {
                     "title": "value",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "linkedProperty": {
                     "title": "linked property",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "linkedPropertyValue": {
                     "title": "linked property value",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "config": {
                     "title": "config",
-                    "type": "object",
-                    "required": false
+                    "type": "object"
                   }
-                }
-              },
-              "required": false
+                },
+                "required": [
+                  "property"
+                ]
+              }
             },
             "propertyMonitor": {
               "title": "Property monitor",
@@ -382,18 +348,15 @@
                 "properties": {
                   "property": {
                     "title": "property",
-                    "type": "string",
-                    "required": true
+                    "type": "string"
                   },
                   "name": {
                     "title": "name",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "value": {
                     "title": "value",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "valueOperator": {
                     "title": "value operator",
@@ -404,52 +367,46 @@
                       "greater",
                       "lessOrEqual",
                       "greaterOrEqual"
-                    ],
-                    "required": false
+                    ]
                   },
                   "linkedProperty": {
                     "title": "linked property",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   },
                   "linkedPropertyValue": {
                     "title": "linked property value",
-                    "type": "string",
-                    "required": false
+                    "type": "string"
                   }
-                }
-              },
-              "required": false
+                },
+                "required": [
+                  "property"
+                ]
+              }
             },
             "swingControl": {
               "title": "Swing control service",
               "description": "Show a switch to quickly enable/disable horizontal and/or vertical swing mode.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "moveControl": {
               "title": "Move control service",
               "description": "Whether to show switches which allows to move the fan left, right, up or down.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "fanLevelControl": {
               "title": "Fan level service",
               "description": "Show fan level switches which allow to change the fan level.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "ioniserControl": {
               "title": "Ioniser control service",
               "description": "Show a switch which allows to quickly enable/disable the ioniser on your fan.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "offDelayControl": {
               "title": "Off delay control service",
               "description": "Show a slider (light bulb) to control the auto shutdown timer.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "horizontalAngleButtons": {
               "title": "Horizontal angle buttons",
@@ -474,26 +431,22 @@
             "heatLevelControl": {
               "title": "Heat level service",
               "description": "Show heat level switches which allow to change the heat level.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "screenControl": {
               "title": "Screen control service",
               "description": "Whether to show led control buttons.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "motorControl": {
               "title": "Motor control service",
               "description": "Show motor control switches which allow to control the curtains.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "heaterControl": {
               "title": "Heater control service",
               "description": "Show a switch which allows to quickly enable the heater.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "pm25Breakpoints": {
               "title": "Pm25 breakpoints",
@@ -504,48 +457,41 @@
                 "minItems": 4,
                 "maxItems": 4,
                 "uniqueItems": true
-              },
-              "required": false
+              }
             },
             "co2AbnormalThreshold": {
               "title": "Carbon Dioxide abnormal threshold",
               "description": "Define a custom carbon dioxide sensor abnormal threshold.",
-              "type": "integer",
-              "required": false
+              "type": "integer"
             },
             "showTemperature": {
               "title": "Show temperature",
               "description": "Show temperature if the outlet supports temperature reporting.",
-              "type": "boolean",
-              "required": false
+              "type": "boolean"
             },
             "foodAmount": {
               "title": "Food amount",
               "description": "The amount of food to dispense.",
               "type": "integer",
-              "minimum": 1,
-              "required": false
+              "minimum": 1
             },
             "airFryerExtraControls": {
               "title": "Air fryer extra controls",
               "description": "Show extra air fryer controls such as pause, resume, cancel, preheat, appointment time, food quantity and turn-pot when supported.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "airFryerActionControls": {
               "title": "Air fryer action controls",
               "description": "Show stateless action buttons for Pause Cooking, Resume Cooking and Cancel Cooking when supported.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "airFryerCustomPropertyControls": {
               "title": "Air fryer custom property controls",
               "description": "Show custom MIoT property controls for preheat, appointment time, food quantity and turn-pot when supported.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "yeelightLanControl": {
               "title": "Use native Yeelight LAN protocol",
@@ -577,43 +523,37 @@
               "title": "Refined HomeKit view",
               "description": "Enable richer native-looking HomeKit service layouts where supported. Device-specific options below can override this behavior.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "vacuumRefinedHomeKitView": {
               "title": "Robot vacuum refined HomeKit view",
               "description": "Optional legacy experiment: expose robot vacuums as a Fanv2 primary service for a richer Apple Home card. Disabled by default so robot vacuums like Jamal remain on the robot-cleaner/vacuum accessory layout instead of being presented as a fan or air purifier.",
               "type": "boolean",
-              "default": false,
-              "required": false
+              "default": false
             },
             "vacuumLegacySwitch": {
               "title": "Robot vacuum legacy switch",
               "description": "When robot-vacuum refined Fanv2 view is enabled, also expose a secondary switch for start/stop. This has no effect in the default vacuum layout where the main switch is already used.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "airPurifierRefinedHomeKitView": {
               "title": "Air purifier refined HomeKit view",
               "description": "Mark only real air-purifier devices as a native AirPurifier primary service so Apple Home shows the richer air-purifier control card. This does not affect robot vacuums such as Jamal.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "airFryerRefinedHomeKitView": {
               "title": "Air fryer refined HomeKit view",
               "description": "Use a native HeaterCooler primary service for the air fryer so Apple Home shows a richer heat/temperature card instead of a plain switch.",
               "type": "boolean",
-              "default": true,
-              "required": false
+              "default": true
             },
             "airFryerExposeSwitch": {
               "title": "Air fryer secondary power switch",
               "description": "Also expose a secondary On/Off switch for the air fryer when refined HeaterCooler view is enabled.",
               "type": "boolean",
-              "default": false,
-              "required": false
+              "default": false
             },
             "yeelightLanErrorLogLevel": {
               "title": "Yeelight LAN error log level",
@@ -641,10 +581,18 @@
               ],
               "description": "Controls logging for Yeelight LAN connectivity failures such as EHOSTUNREACH, ECONNREFUSED and timeouts. Default is debug so normal Homebridge logs are not flooded when a strip changes IP, is offline, or does not expose TCP port 55443."
             }
-          }
+          },
+          "required": [
+            "name",
+            "ip",
+            "token"
+          ]
         }
       }
-    }
+    },
+    "required": [
+      "devices"
+    ]
   },
   "layout": [
     {
