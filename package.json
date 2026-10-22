@@ -10,6 +10,7 @@
   },
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
     "xiaomi",
     "miot",
     "micloud",
