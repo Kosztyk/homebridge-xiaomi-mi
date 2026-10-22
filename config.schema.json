@@ -8,6 +8,11 @@
   "schema": {
     "type": "object",
     "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Xiaomi Mi"
+      },
       "micloud": {
         "title": "Global MiCloud connection",
         "type": "object",
