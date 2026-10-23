@@ -2,16 +2,16 @@
 
 # Xiaomi Mi
 
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
+[![verification-pending](https://badgen.net/badge/homebridge/verification%20pending/grey)](https://github.com/homebridge/plugins/issues/1291)
 [![homebridge-xiaomi-mi](https://badgen.net/npm/v/homebridge-xiaomi-mi?icon=npm)](https://www.npmjs.com/package/homebridge-xiaomi-mi)
-[![mit-license](https://badgen.net/npm/license/homebridge-xiaomi-mi)](https://github.com/Kosztyk/homebridge-miot/blob/main/LICENSE)
+[![mit-license](https://badgen.net/npm/license/homebridge-xiaomi-mi)](https://github.com/Kosztyk/homebridge-xiaomi-mi/blob/main/LICENSE)
 
 </span>
 
 `homebridge-xiaomi-mi` is a Xiaomi Mi Homebridge plugin for homebridge which allows you to control any device supporting the miot protocol from Xiaomi!  
 The goal is to add Homekit support to miot devices and make them fully controllable from the native Homekit iOS app and Siri.
 
-**Maintainer:** [Kosztyk](https://github.com/Kosztyk) · **Repository:** [Kosztyk/homebridge-miot](https://github.com/Kosztyk/homebridge-miot). This fork is based on the original [homebridge-miot](https://github.com/merdok/homebridge-miot) by merdok; its upstream attribution and MIT license are preserved.
+**Maintainer:** [Kosztyk](https://github.com/Kosztyk) · **Repository:** [Kosztyk/homebridge-xiaomi-mi](https://github.com/Kosztyk/homebridge-xiaomi-mi). This fork is based on the original [homebridge-miot](https://github.com/merdok/homebridge-miot) by merdok; its upstream attribution and MIT license are preserved.
 
 #### Feedback and contribution is helpful and will improve the plugin!
 #### If your device is not supported please create a request and specify the device model and type.
