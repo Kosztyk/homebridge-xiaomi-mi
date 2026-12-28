@@ -1,4 +1,5 @@
 const fs = require('fs').promises;
+const specCachePath = require('./lib/utils/specCachePath.js');
 const MiotDevice = require('./lib/protocol/MiotDevice.js');
 const DeviceFactory = require('./lib/factories/DeviceFactory.js');
 const DevTypes = require('./lib/constants/DevTypes.js');
@@ -280,7 +281,8 @@ class miotDeviceController {
 
   _saveMiotSpec(miotDevice) {
     if (miotDevice && miotDevice.getMiotSpec()) {
-      let fileName = this.specDir + miotDevice.getModel() + '.spec.json';
+      const fileName = specCachePath(this.specDir, miotDevice.getModel());
+      if (!fileName) return;
       const miotSpec = JSON.stringify(miotDevice.getMiotSpec(), null, 2);
       fs.writeFile(fileName, miotSpec, 'utf8').then(() => {
         this.logger.debug('Successfully saved device miot spec!');

@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## 1.0.23 — 2026-12-28
+
+- Add Node.js 26 support while retaining the existing Node.js version ranges.
+- Replace all three dynamic module loads with fixed imports for bundled models, device types and accessories. Keep MIoT detection and the generic, custom and unknown fallbacks.
+- Validate model identifiers before reading or writing cached MIoT specifications.
+- Add regression tests for device selection and correct the platform and command names in the setup examples.
+
 ## 1.0.22 — 2026-10-23
 
 - Update repository, homepage and issue URLs for the renamed GitHub repository.

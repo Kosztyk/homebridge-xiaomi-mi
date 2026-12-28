@@ -59,11 +59,15 @@ The goal is to add Homekit support to miot devices and make them fully controlla
 
 More device types will be added!
 
-For a full list of supported devices by model check here: [all supported devices by model](https://github.com/merdok/homebridge-miot/blob/master/supported_devices.md).
+For a full list of supported devices by model check here: [all supported devices by model](https://github.com/Kosztyk/homebridge-xiaomi-mi/blob/main/supported_devices.md).
 
 #### Even if your device is not on the supported devices list, worry not! The plugin will use the miot spec to categorize your device as best as possible.
 
 ## Installation
+
+Version 1.0.23 adds Node.js 26 support. Use a Node.js version supported by your Homebridge installation. Existing Xiaomi Mi configurations need no changes.
+
+Device models and accessory types select from a fixed list of bundled modules. The plugin still uses the MIoT specification to identify models without a dedicated module.
 
 If you are new to homebridge, please first read the homebridge [documentation](https://github.com/homebridge/homebridge#readme).
 If you are running on a Raspberry, you will find a tutorial in the [homebridge wiki](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Raspbian).
@@ -80,7 +84,7 @@ sudo npm install -g homebridge-xiaomi-mi
 
 ## Configuration
 
-Add the `miot` platform in `config.json` in your home directory inside `.homebridge`.
+Add the `xiaomi-mi` platform in `config.json` in your home directory inside `.homebridge`.
 
 Add your devices in the `devices`  array.
 
@@ -90,7 +94,7 @@ Example configuration:
 {
   "platforms": [
     {
-      "platform": "miot",
+      "platform": "xiaomi-mi",
       "micloud": {
         "username": "miotuser@mio.com",
         "password": "mySecretPassword",
@@ -188,7 +192,7 @@ Other ways:
 Keep in mind that your device needs to support the feature which you enable, otherwise you will not see any effect.
 #### Platform configuration fields
 - `platform` [required]
-Must always be **"miot"**.
+Must always be **"xiaomi-mi"**.
 - `devices` [required]
 A list of your devices.
 - `micloud` [optional]
@@ -310,7 +314,7 @@ Example:
 {
   "platforms": [
     {
-      "platform": "miot",
+      "platform": "xiaomi-mi",
       "devices": [
         {
           "name": "Zigbee Outlet",
@@ -328,29 +332,29 @@ Example:
 
 ## CLI
 The plugin also offers a command line interface to control your devices directly from the command line.  
-Just type `miot` in the console to get a list of available options. Currently available are:
-- `miot send` -> Send a RAW command over your local network to the device
-- `miot get-prop` -> Get the specified property value from the device. Accepts property id in the format siid:piid
-- `miot set-prop` -> Set the value for the specified property. Accepts property id in the format siid:piid
-- `miot action` -> Execute an action on the device. Accepts action id in the format siid:aiid
-- `miot test` -> Test connection to a device
-- `miot tokens` -> Store and show tokens for specific devices
-- `miot cloud` -> Connect to the MiCloud, execute commands, list devices and get specific device info
-- `miot fetch-metadata` -> Fetch device metadata for the specified model
+Just type `xiaomi-mi` in the console to get a list of available options. Currently available are:
+- `xiaomi-mi send` -> Send a RAW command over your local network to the device
+- `xiaomi-mi get-prop` -> Get the specified property value from the device. Accepts property id in the format siid:piid
+- `xiaomi-mi set-prop` -> Set the value for the specified property. Accepts property id in the format siid:piid
+- `xiaomi-mi action` -> Execute an action on the device. Accepts action id in the format siid:aiid
+- `xiaomi-mi test` -> Test connection to a device
+- `xiaomi-mi tokens` -> Store and show tokens for specific devices
+- `xiaomi-mi cloud` -> Connect to the MiCloud, execute commands, list devices and get specific device info
+- `xiaomi-mi fetch-metadata` -> Fetch device metadata for the specified model
 
 Examples:
 ```sh
-miot send <IP> -t <TOKEN> get_properties '[{"siid":2,"piid":2}]'
+xiaomi-mi send <IP> -t <TOKEN> get_properties '[{"siid":2,"piid":2}]'
 
-miot send <IP> -t <TOKEN> set_properties '[{"siid":2,"piid":2,"value":1}]'
+xiaomi-mi send <IP> -t <TOKEN> set_properties '[{"siid":2,"piid":2,"value":1}]'
 
-miot send <IP> -t <TOKEN> action '{"aiid":13,"in":[],"siid":10}'
+xiaomi-mi send <IP> -t <TOKEN> action '{"aiid":13,"in":[],"siid":10}'
 
-miot cloud list-devices
+xiaomi-mi cloud list-devices
 
-miot cloud get-props '[{"siid":2,"piid":2,"did":"<DID>"}]'
+xiaomi-mi cloud get-props '[{"siid":2,"piid":2,"did":"<DID>"}]'
 
-miot cloud set-props '[{"siid":2,"piid":2,"value":1,"did":"<DID>"}]'
+xiaomi-mi cloud set-props '[{"siid":2,"piid":2,"value":1,"did":"<DID>"}]'
 ```
 
 ## Mapping Device Functions to HomeKit
@@ -360,6 +364,10 @@ The `homebridge-xiaomi-mi` plugin uses various HomeKit elements to enable the co
 - **Time Control:** For devices like air fryers, the cooking time is represented as a dimmable light switch. The "brightness" level corresponds to the duration in minutes. For example, setting the light to 50% brightness would represent 50 minutes of cooking time.
 
 This mapping allows users to control specific features of their devices through the HomeKit interface, even if the device type is not natively supported.
+
+## Adding a device module
+
+From a source checkout, run `npm ci`. After adding or renaming files under `lib/modules`, run `npm run registry` to refresh `lib/factories/ModuleRegistry.js`. Review the generated imports and commit the registry with the module changes. Run `npm test` to check the registry and test device selection.
 
 ## Troubleshooting
 
