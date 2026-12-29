@@ -63,6 +63,12 @@ For a full list of supported devices by model check here: [all supported devices
 
 #### Even if your device is not on the supported devices list, worry not! The plugin will use the miot spec to categorize your device as best as possible.
 
+## Device availability and commands
+
+Starting with 1.0.24, Apple Home shows **No Response** when the plugin loses contact with a heater, electric blanket or thermostat. The appliance may still be heating. Check it directly if you need to confirm its state. Readings resume when the device responds again.
+
+Apple Home now receives an error if a MIoT command is rejected, times out or returns an invalid acknowledgement. If a device accepts an action and the following status refresh fails, the plugin logs the failed refresh at debug level and continues polling.
+
 ## Installation
 
 Version 1.0.23 adds Node.js 26 support. Use a Node.js version supported by your Homebridge installation. Existing Xiaomi Mi configurations need no changes.

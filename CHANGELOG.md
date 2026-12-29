@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## 1.0.24 — 2026-12-29
+
+- Catch failed property polls after a successful action, such as starting a vacuum. Homebridge can continue polling.
+- Report “No Response” in Apple Home when a heater, electric blanket or thermostat disconnects. Resume live readings when communication returns.
+- Wait for MIoT command acknowledgements. Refused commands, timeouts and invalid replies now reach Apple Home as errors. Failed writes leave the last confirmed property value intact.
+- Map the optional vacuum fan slider to the suction levels the device accepts, including Quiet, Standard and Strong on the C108.
+- Test offline readings, recovery, action polling and failed writes with strict handling of unhandled promise rejections.
+
 ## 1.0.23 — 2026-12-28
 
 - Add Node.js 26 support while retaining the existing Node.js version ranges.
