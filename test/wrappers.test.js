@@ -33,6 +33,7 @@ const api = { hap: {
 function fixture(Wrapper, writeOnly = false) {
   const prop = {
     getName: () => 'mode',
+    isReadable: () => !writeOnly,
     isWritable: () => true,
     isWriteOnly: () => writeOnly,
     getFormat: () => 'int',
@@ -172,4 +173,21 @@ test('the cooking complete monitor cannot indicate an idle state during a discon
   device.isConnected = () => true;
   monitor.updateWrapperStatus();
   assert.equal(field.updates.at(-1), 1);
+});
+
+test('optional alarm mode switches wait for a fresh property value on reconnect', () => {
+  const { wrapper, services } = fixture(PropertyWrapper);
+  const prop = wrapper.getProp();
+  wrapper.setLinkedProp({ isValueInitial: true, getFormat: () => 'uint8' });
+  prop.isValueInitial = true;
+  assert.ok(wrapper.prepareWrapper());
+  wrapper.updateWrapperStatus();
+  for (const field of services) {
+    assert.throws(field.read, communicationError);
+    assert.ok(communicationError(field.updates.at(-1)));
+  }
+  prop.isValueInitial = false;
+  wrapper.updateWrapperStatus();
+  assert.deepEqual(services.map(s => s.read()), [true, false]);
+  assert.deepEqual(services.map(s => s.updates.at(-1)), [true, false]);
 });

@@ -27,7 +27,7 @@ function fixture() {
   const start = new MiotAction('start-sweep', 2, 1);
   // Exercise the real protocol methods without opening a socket.
   const miot = Object.assign(Object.create(MiotDevice.prototype), {
-    logger, deviceId: '123', localConnected: true, shouldUseMiCloud: () => false,
+    logger, deviceId: '123', localConnected: true, connectionGeneration: 0, shouldUseMiCloud: () => false,
     allPropertiesMap: { 'heater:on': power }, allActionsMap: { 'start-sweep': start },
     _getAllReadablePropNameChunks: () => [['heater:on']],
     getBeautifiedAllPropNameValues: () => '',

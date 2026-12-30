@@ -56,7 +56,7 @@ function cloudFixture(t, replies) {
 
 test('login and device lookup keep all credentials available to the caller but out of debug logs', async t => {
   const account = { ...credentials, location };
-  const device = { model: 'example.sensor', token: 'private-local', extra: { owner: username } };
+  const device = { did: 'private-device', model: 'example.sensor', token: 'private-local', extra: { owner: username } };
   const cloud = cloudFixture(t, [
     { _sign: 'private-sign' }, account,
     new Response('private-response', { headers: { 'set-cookie': 'serviceToken=private-token; Path=/' } }),

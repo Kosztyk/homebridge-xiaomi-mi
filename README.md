@@ -65,9 +65,15 @@ For a full list of supported devices by model check here: [all supported devices
 
 ## Device availability and commands
 
-Version 1.0.25 extends **No Response** to door and window contact sensors, leak sensors, bath and water heaters, air conditioners, kettles, ovens, air fryers and cookers. Heaters, electric blankets and thermostats gained this behavior in 1.0.24.
+When a device disconnects, Apple Home shows **No Response** for the affected readings. Version 1.0.26 covers these additional cases from [Homebridge review #1291](https://github.com/homebridge/plugins/issues/1291#issuecomment-8221883123).
 
-An unreachable sensor cannot confirm that a door is closed or a floor is dry. Contact and leak readings stay unavailable until the sensor sends a fresh reading, even if the connection has already returned. A disconnected appliance may still be heating. Check it directly if you need to confirm its state.
+- **CO₂** keeps both the warning and the level unavailable until a fresh, valid measurement arrives. Your configured `co2AbnormalThreshold` still applies.
+- **Gateway alarms** keep the current and target states unavailable until the gateway reports a recognized arming mode. Losing contact cannot trigger a disarm update.
+- **Cloud bath heaters** require a matching device ID from MiCloud and a confirmed power or heater mode reading before Apple Home can report heating or idle. If MiCloud cannot find the device, check the device ID, account and server region, then restart the plugin.
+
+This release also protects PM2.5, PM10 and VOC readings, motion sensors, doorbell motion detection, dehumidifier humidity targets and coffee machine power. A successful reconnect alone does not confirm a new reading.
+
+Earlier versions added offline reporting for contact and leak sensors, bath and water heaters, air conditioners, kettles, ovens, air fryers, cookers, heaters, electric blankets and thermostats. A disconnected appliance may still be heating. Check it directly if you need to confirm its state.
 
 Apple Home now receives an error if a MIoT command is rejected, times out or returns an invalid acknowledgement. If a device accepts an action and the following status refresh fails, the plugin logs the failed refresh at debug level and continues polling.
 

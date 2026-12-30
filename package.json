@@ -1,7 +1,7 @@
 {
   "name": "homebridge-xiaomi-mi",
   "displayName": "Xiaomi Mi",
-  "version": "1.0.25",
+  "version": "1.0.26",
   "description": "Homebridge plugin for Xiaomi Mi devices supporting the MIoT protocol",
   "main": "index.js",
   "engines": {
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "registry": "node scripts/generate-registry.js",
-    "test": "node scripts/generate-registry.js --check && node --unhandled-rejections=strict --test test/climate-offline.test.js test/commands.test.js test/factories.test.js test/heating.test.js test/kitchen-offline.test.js test/log-privacy.test.js test/sensors-offline.test.js test/wrappers.test.js"
+    "test": "node scripts/generate-registry.js --check && node --unhandled-rejections=strict --test test/air-offline.test.js test/climate-offline.test.js test/cloud-connection.test.js test/commands.test.js test/factories.test.js test/gateway-offline.test.js test/heating.test.js test/kitchen-offline.test.js test/log-privacy.test.js test/sensors-offline.test.js test/wrappers.test.js"
   },
   "keywords": [
     "homebridge-plugin",

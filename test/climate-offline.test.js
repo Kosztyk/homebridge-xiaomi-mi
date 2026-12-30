@@ -167,3 +167,46 @@ test('optional humidity and AC filter readings cannot push a healthy state when 
     }
   }
 });
+
+test('dehumidifier cannot report the initial 0% or minimum target in place of a reading', async () => {
+  const MiotDevice = require('../lib/protocol/MiotDevice');
+  const Events = require('../lib/constants/Events');
+  const model = 'dmaker.derh.22l';
+  const Device = ModuleRegistry.loadModel(model);
+  const logger = { info() {}, debug() {}, deepDebug() {}, warn() {}, error: assert.fail };
+  const miot = new MiotDevice('192.0.2.1', '00'.repeat(16), '1', model, 'Test', logger);
+  miot.getDeviceInfo = () => ({ model });
+  const device = new Device(miot, 'Test', logger);
+  await device.initDevice();
+  const characteristic = {
+    ...C, CurrentRelativeHumidity: {}, RelativeHumidityDehumidifierThreshold: {},
+    CurrentHumidifierDehumidifierState: { INACTIVE: 0, IDLE: 1, DEHUMIDIFYING: 3 },
+    TargetHumidifierDehumidifierState: { DEHUMIDIFIER: 2 },
+  };
+  const bridge = { ...api, hap: { ...api.hap, Service: { HumidifierDehumidifier: HeaterCooler }, Characteristic: characteristic } };
+  const cfg = { onlyMainService: true, childLockControl: false };
+  device.accessoryWrapper = AccessoryFactory.createAccessory('Test', device, 'uuid', cfg, bridge, logger);
+  const service = device.accessoryWrapper.dehumidifierService;
+  const target = service.getCharacteristic(characteristic.RelativeHumidityDehumidifierThreshold);
+  function unavailable() {
+    assert.throws(target.read, noResponse);
+    assert.ok(noResponse(target.updates.at(-1)));
+  }
+  miot.localConnected = true;
+  miot.emit(Events.MIOT_DEVICE_CONNECTED, miot);
+  unavailable();
+  for (const humidity of [50, 30]) {
+    device.targetHumidityProp().updateInternalValue(humidity);
+    miot.emit(Events.MIOT_DEVICE_ALL_PROPERTIES_UPDATED, miot);
+    assert.equal(target.read(), humidity);
+    assert.equal(target.updates.at(-1), humidity);
+    miot._disconnect();
+    unavailable();
+    miot.localConnected = true;
+    miot.emit(Events.MIOT_DEVICE_CONNECTED, miot);
+    unavailable();
+  }
+  device.targetHumidityProp().updateInternalValue(0);
+  miot.emit(Events.MIOT_DEVICE_ALL_PROPERTIES_UPDATED, miot);
+  unavailable();
+});

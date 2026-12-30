@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## 1.0.26 — 2026-12-30
+
+- Address the [Homebridge review of 1.0.25](https://github.com/homebridge/plugins/issues/1291#issuecomment-8221883123). Apple Home receives **No Response** on both reads and status updates for unavailable CO₂ levels, CO₂ warnings and gateway alarm states.
+- Require a matching device ID after MiCloud sign-in. Bath and water heaters wait for a confirmed power or heater mode reading. A failed device lookup clears stale information.
+- Match property replies by service and property ID. Ignore late replies from a previous connection and mark missing or failed readings unavailable. Preserve the last confirmed value while reporting a communication error.
+- Apply the same protection to particulate and VOC readings, motion sensors, doorbell motion, dehumidifier humidity targets, coffee machine power and optional mode switches.
+- Add regression tests for initial connection, disconnection, recovery, partial responses and delayed replies. No configuration changes are required.
+
 ## 1.0.25 — 2026-12-30
 
 - Fix the [remaining issues raised in the Homebridge review](https://github.com/homebridge/plugins/issues/1291#issuecomment-8218659574). Contact and leak sensors now report **No Response** on disconnected reads and status updates. They wait for a fresh reading after reconnection.

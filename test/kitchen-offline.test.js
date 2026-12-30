@@ -148,3 +148,35 @@ test('the cooker temperature sensor reports No Response instead of zero on a dis
   accessory.updateAccessoryStatus();
   assert.equal(temp.updates.at(-1), 62);
 });
+
+test('a coffee machine cannot switch to off while disconnected or waiting for power status', async () => {
+  const MiotDevice = require('../lib/protocol/MiotDevice');
+  const Model = require('../lib/factories/ModuleRegistry').loadModel('scishare.coffee.s1102');
+  const Events = require('../lib/constants/Events');
+  const logger = { info() {}, debug() {}, deepDebug() {}, warn() {}, error: assert.fail };
+  const miot = new MiotDevice('192.0.2.1', '00'.repeat(16), '1', 'scishare.coffee.s1102', 'Test', logger);
+  const device = new Model(miot, 'Test', logger);
+  await device.initDevice();
+  device.accessoryWrapper = AccessoryFactory.createAccessory('Test', device, 'uuid', { onlyMainService: true }, api, logger);
+  const power = device.accessoryWrapper.coffeMachineSwitchService.getCharacteristic(C.On);
+  miot.miCloud = { isLoggedIn: () => true };
+  miot.miCloudDeviceInfo = { did: '1', model: 'scishare.coffee.s1102' };
+  function report(on) {
+    device.onProp().updateInternalValue(on);
+    miot.emit(Events.MIOT_DEVICE_ALL_PROPERTIES_UPDATED, miot);
+  }
+  report(true);
+  assert.equal(power.read(), true);
+  miot.reportedOffline = true;
+  miot.emit(Events.MIOT_DEVICE_DISCONNECTED, miot);
+  assert.throws(power.read, noResponse);
+  assert.ok(noResponse(power.updates.at(-1)));
+  await assert.rejects(power.write(false), noResponse);
+  miot.reportedOffline = false;
+  miot.emit(Events.MIOT_DEVICE_CONNECTED, miot);
+  assert.throws(power.read, noResponse);
+  assert.ok(noResponse(power.updates.at(-1)));
+  report(false);
+  assert.equal(power.read(), false);
+  assert.equal(power.updates.at(-1), false);
+});
