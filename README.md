@@ -2,7 +2,7 @@
 
 # Xiaomi Mi
 
-[![verification-pending](https://badgen.net/badge/homebridge/verification%20pending/grey)](https://github.com/homebridge/plugins/issues/1291)
+[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-xiaomi-mi.json&style=flat&logo=homebridge&logoColor=white&label=)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
 [![homebridge-xiaomi-mi](https://badgen.net/npm/v/homebridge-xiaomi-mi?icon=npm)](https://www.npmjs.com/package/homebridge-xiaomi-mi)
 [![mit-license](https://badgen.net/npm/license/homebridge-xiaomi-mi)](https://github.com/Kosztyk/homebridge-xiaomi-mi/blob/main/LICENSE)
 
