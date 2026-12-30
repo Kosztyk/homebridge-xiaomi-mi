@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## 1.0.25 — 2026-12-30
+
+- Fix the [remaining issues raised in the Homebridge review](https://github.com/homebridge/plugins/issues/1291#issuecomment-8218659574). Contact and leak sensors now report **No Response** on disconnected reads and status updates. They wait for a fresh reading after reconnection.
+- Report communication errors for disconnected bath heaters, water heaters, air conditioners, kettles, ovens, air fryers and cookers. Apply the same behavior to optional mode switches, timers and property monitors. The oven heating indicator follows the cooking state.
+- Keep tokens, usernames, passwords, two-factor sign-in links, session data and raw request and response contents out of diagnostic logs. Keep failure categories, status codes and retry counts for troubleshooting.
+- Add regression tests for disconnection and recovery, failed login and two-factor authentication, malformed responses, cached session errors and command-line output.
+
 ## 1.0.24 — 2026-12-29
 
 - Catch failed property polls after a successful action, such as starting a vacuum. Homebridge can continue polling.

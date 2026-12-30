@@ -1,5 +1,6 @@
 const log = require('../../log');
-const chalk = require('chalk');
+const { safeErrorSummary } = require('../../../lib/protocol/LogDiagnostics');
+const { TwoFactorRequired } = require('../../../lib/utils/Errors');
 const fs = require('fs').promises;
 const MiCloudHelper = require('../../../lib/tools/MiCloudHelper');
 
@@ -38,31 +39,32 @@ exports.handler = async argv => {
     if (file.endsWith('/')) {
       file = file + 'micloudlogin.json';
     }
-    const micloudFile = await fs.readFile(file, 'utf8');
-    if (micloudFile) {
-      log.info(`Found mi cloud credentials file at ${chalk.green.bold(file)}`);
-      micloudJson = JSON.parse(micloudFile);
-      username = micloudJson.username;
-      password = micloudJson.password;
-    } else {
-      log.error(`Could not read the credentials file at${chalk.green(file)}`);
-      process.exit(0);
+    try {
+      const credentials = JSON.parse(await fs.readFile(file, 'utf8'));
+      username = credentials.username;
+      password = credentials.password;
+    } catch {
+      log.error('Could not read the MiCloud credentials file. Check its path and JSON format.');
+      process.exitCode = 1;
+      return;
     }
   }
 
-  if (!file && (!username || !password)) {
-    log.error(`You must specify a username and password or a micloudlogin.json file containing the credentials!`);
-    process.exit(0);
+  if (!username || !password) {
+    log.error('Provide a username and password or a MiCloud credentials file.');
+    process.exitCode = 1;
+    return;
   }
-
-  log.info(`Log in to MiCloud with username ${chalk.yellow.bold(username)}`);
 
   try {
     await MiCloudHelper.login(username, password);
-    log.success(`Successfully logged in to MiCloud with username ${chalk.yellow.bold(username)}`);
+    log.success('Successfully logged in to MiCloud.');
   } catch (err) {
-    log.error(err.message);
+    log.error('MiCloud login failed: ' + safeErrorSummary(err));
+    // Keep the interactive sign-in step out of redirected output and logs.
+    if (err instanceof TwoFactorRequired && process.stdout.isTTY && err.notificationUrl) {
+      process.stdout.write('Private verification link (do not share): ' + err.notificationUrl + '\n');
+    }
+    process.exitCode = 1;
   }
-
-  process.exit(0);
 };

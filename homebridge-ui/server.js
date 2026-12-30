@@ -3,6 +3,7 @@ const {
 } = require('@homebridge/plugin-ui-utils');
 const MiCloud = require('../lib/protocol/MiCloud');
 const Errors = require("../lib/utils/Errors.js");
+const { safeErrorSummary } = require('../lib/protocol/LogDiagnostics.js');
 const Constants = require('../lib/constants/Constants.js');
 const MiotSpecClassGenerator = require('../lib/tools/MiotSpecClassGenerator');
 const MiotSpecFetcher = require('../lib/protocol/MiotSpecFetcher');
@@ -42,7 +43,7 @@ class UiServer extends HomebridgePluginUiServer {
       } catch (err) {
         return {
           success: false,
-          error: `2FA login failed with error: ` + err.message
+          error: 'Two-factor login failed. Check the code and try again. ' + safeErrorSummary(err)
         };
       }
     } else {
@@ -59,7 +60,7 @@ class UiServer extends HomebridgePluginUiServer {
 
         return {
           success: false,
-          error: err.message + `! The specified MiCloud login credentials might be incorrect or the account does not exist...`
+          error: 'MiCloud login failed. Check your credentials. ' + safeErrorSummary(err)
         };
       }
     }
@@ -80,7 +81,7 @@ class UiServer extends HomebridgePluginUiServer {
         validList.map(device => device.country = country);
         devices.push(...validList);
       } catch (err) {
-        warningMsg = `Warning - Could not retrive device list from ${country} server. Message:  ${err.message}`
+        warningMsg = `Could not retrieve devices from the ${country} server. ${safeErrorSummary(err)}`
       }
     }
 
@@ -159,7 +160,7 @@ class UiServer extends HomebridgePluginUiServer {
       } catch (err) {
         return {
           success: false,
-          error: `2FA login failed with error: ` + err.message
+          error: 'Two-factor login failed. Check the code and try again. ' + safeErrorSummary(err)
         };
       }
     } else {
@@ -176,7 +177,7 @@ class UiServer extends HomebridgePluginUiServer {
 
         return {
           success: false,
-          error: err.message + `! The specified MiCloud login credentials might be incorrect or the account does not exist...`
+          error: 'MiCloud login failed. Check your credentials. ' + safeErrorSummary(err)
         };
       }
     }
@@ -200,7 +201,7 @@ class UiServer extends HomebridgePluginUiServer {
     } catch (err) {
       return {
         success: false,
-        error: `Failed to save Micloud session! Error: ` + err.message
+        error: 'Failed to save MiCloud session. ' + safeErrorSummary(err)
       };
     }
 
@@ -233,7 +234,7 @@ class UiServer extends HomebridgePluginUiServer {
         return {
           success: false,
           cachedSession: null,
-          error: `Cached MiCloud session file is invalid JSON: ${parseErr.message}`
+          error: 'Cached MiCloud session file is invalid. Sign in again.'
         };
       }
     } catch (err) {
@@ -248,7 +249,7 @@ class UiServer extends HomebridgePluginUiServer {
       return {
         success: false,
         cachedSession: null,
-        error: `Failed to get cached MiCloud session: ${err.message}`
+        error: `Failed to get cached MiCloud session: ${safeErrorSummary(err)}`
       };
     }
   }

@@ -637,8 +637,7 @@
     homebridge.hideSpinner();
   })().catch(err => {
     try {
-      homebridge.toast.error('Xiaomi Mi settings UI failed to initialise: ' + err.message, 'Xiaomi Mi');
-      console.error(err);
+      homebridge.toast.error('Xiaomi Mi settings UI failed to initialise. Reload the page and try again.', 'Xiaomi Mi');
     } finally {
       homebridge.hideSpinner();
     }

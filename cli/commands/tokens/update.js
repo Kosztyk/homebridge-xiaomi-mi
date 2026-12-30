@@ -17,8 +17,8 @@ exports.handler = async argv => {
   } else if (!token) {
     log.error(`Missing token! Please specify a token!`);
   } else {
-    MiioProtocolHelper.updateStoredToken(ip, token);
-    log.info(`Updated token for device with ip ${chalk.yellow(ip)} to ${chalk.magenta(token)}`);
+    await MiioProtocolHelper.updateStoredToken(ip, token);
+    log.info(`Updated token for device with ip ${chalk.yellow(ip)}`);
   }
 
   process.exit(0);

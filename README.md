@@ -65,7 +65,9 @@ For a full list of supported devices by model check here: [all supported devices
 
 ## Device availability and commands
 
-Starting with 1.0.24, Apple Home shows **No Response** when the plugin loses contact with a heater, electric blanket or thermostat. The appliance may still be heating. Check it directly if you need to confirm its state. Readings resume when the device responds again.
+Version 1.0.25 extends **No Response** to door and window contact sensors, leak sensors, bath and water heaters, air conditioners, kettles, ovens, air fryers and cookers. Heaters, electric blankets and thermostats gained this behavior in 1.0.24.
+
+An unreachable sensor cannot confirm that a door is closed or a floor is dry. Contact and leak readings stay unavailable until the sensor sends a fresh reading, even if the connection has already returned. A disconnected appliance may still be heating. Check it directly if you need to confirm its state.
 
 Apple Home now receives an error if a MIoT command is rejected, times out or returns an invalid acknowledgement. If a device accepts an action and the following status refresh fails, the plugin logs the failed refresh at debug level and continues polling.
 
@@ -282,7 +284,7 @@ Allows to control any properties of your device. **Default: "" (not specified)**
     - *config* - [optional] a configuration object, for details see below
 - `propertyMonitor` [optional]
 Allows to monitor any properties of your device. **Default: "" (not specified)**
-  - Creates a light sensor to display numeric values. String values are logged
+  - Creates a light sensor to display numeric values. For strings, the log records when a value changes and omits the contents.
   - Set an array of property names or property ids
   - You can also set an array of objects as the value which enables advanced configuration. An object can have the following properties:
     - *property* - [required] the property name or id
@@ -377,24 +379,28 @@ From a source checkout, run `npm ci`. After adding or renaming files under `lib/
 
 ## Troubleshooting
 
-##### Debug
-If you have any issues with the plugin or device services then you can run homebridge in debug mode, which will provide some additional information. This might be useful for debugging issues.
+##### Sharing diagnostic logs
 
-Homebridge debug mode:
+Start Homebridge in debug mode to see connection and polling events.
+
 ```sh
 homebridge -D
 ```
 
-Deep debug log, add the following to your config.json:
+For additional detail, set the following option on the affected device in `config.json`.
+
 ```json
 "deepDebugLog": true
 ```
-This will enable additional extra log which might be helpful to debug all kind of issues.
+
+Version 1.0.25 omits device tokens, MiCloud credentials, authentication cookies, signed URLs and raw login replies from plugin diagnostic logs. The settings page still provides the private verification link during sign-in. Commands that explicitly retrieve tokens can still display them.
+
+**Before posting logs**, remove identifying details such as IP addresses and device names. Share only the relevant lines. Keep older logs, configuration files, session files and token listings private.
 
 ##### Connection test
 You can test the connection to a device with the following cli command:
 ```sh
-miot test <ip> -t <token>
+xiaomi-mi test <ip> -t <token>
 ```
 
 If the connection test will succeed then your ip and token are correct!

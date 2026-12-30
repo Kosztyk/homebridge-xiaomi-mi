@@ -126,3 +126,50 @@ test('range switches update the restore value only after an accepted write', asy
   assert.deepEqual(accepted, [0, 10]);
   assert.equal(wrapper.lastValueRangeValue, null);
 });
+
+test('mode, preheat and delay controls push No Response and recover their previous reading', () => {
+  for (const Wrapper of [PropertyWrapper, PropValueListWrapper, AngleButtonsWrapper, OffDelayWrapper]) {
+    const { wrapper, device, services } = fixture(Wrapper);
+    if (Wrapper === OffDelayWrapper || Wrapper === PropertyWrapper) {
+      Object.assign(wrapper.getProp(), { getFormat: () => 'bool', getValue: () => true });
+    }
+    assert.ok(wrapper.prepareWrapper());
+    assert.ok(services.length);
+    const before = services.map(s => s.read());
+    device.isConnected = () => false;
+    wrapper.updateWrapperStatus();
+    for (const s of services) {
+      assert.throws(s.read, communicationError);
+      assert.ok(communicationError(s.updates.at(-1)));
+    }
+    device.isConnected = () => true;
+    wrapper.updateWrapperStatus();
+    assert.deepEqual(services.map(s => s.updates.at(-1)), before);
+  }
+});
+
+test('the cooking complete monitor cannot indicate an idle state during a disconnect', () => {
+  const Monitor = require('../lib/wrappers/PropertyMonitorWrapper');
+  const { wrapper, device, services } = fixture(Monitor);
+  class Occupancy extends Switch {
+    addCharacteristic() { this.status = new Switch(); return this.status; }
+    getCharacteristic(type) { return type === 'status' ? this.status : this; }
+  }
+  // The constructors resolve service classes from the supplied Homebridge API.
+  const monitor = new Monitor('Cooking Complete', wrapper.getProp(), device, { addService: s => services.push(s), getService() {} },
+    { hap: { ...api.hap, Service: { OccupancySensor: Occupancy }, Characteristic: {
+      OccupancyDetected: { OCCUPANCY_DETECTED: 1, OCCUPANCY_NOT_DETECTED: 0 }, StatusActive: 'status',
+    } } }, { warn() {}, deepDebug() {} });
+  monitor.setFixedValue(10);
+  assert.ok(monitor.prepareWrapper());
+  const [field] = services;
+  assert.equal(field.read(), 1);
+  device.isConnected = () => false;
+  monitor.updateWrapperStatus();
+  assert.throws(field.read, communicationError);
+  assert.ok(communicationError(field.updates.at(-1)));
+  assert.equal(field.status.updates.at(-1), false);
+  device.isConnected = () => true;
+  monitor.updateWrapperStatus();
+  assert.equal(field.updates.at(-1), 1);
+});

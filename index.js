@@ -1,4 +1,5 @@
 const fs = require('fs').promises;
+const { safeErrorSummary } = require('./lib/protocol/LogDiagnostics.js');
 const specCachePath = require('./lib/utils/specCachePath.js');
 const MiotDevice = require('./lib/protocol/MiotDevice.js');
 const DeviceFactory = require('./lib/factories/DeviceFactory.js');
@@ -250,7 +251,7 @@ class miotDeviceController {
       fs.writeFile(this.deviceInfoFile, deviceInfo, 'utf8').then(() => {
         this.logger.debug('Successfully saved device info!');
       }).catch((err) => {
-        this.logger.debug(`Could not write device info! Error: ${err}`);
+        this.logger.debug(`Could not write device info! Error: ${safeErrorSummary(err)}`);
       });
     }
   }
@@ -272,7 +273,7 @@ class miotDeviceController {
       const cachedSession = await fs.readFile(this.cachedMiCloudSessionFile, 'utf8');
       if (cachedSession) {
         this.miCloudConfig.cachedSession = JSON.parse(cachedSession);
-        this.logger.debug(`Found cached MiCloud session from: ${this.miCloudConfig.cachedSession.loggedInAt}`);
+        this.logger.debug('Found cached MiCloud session.');
       }
     } catch (err) {
       this.logger.debug('No cached MiCloud session found!');
@@ -287,7 +288,7 @@ class miotDeviceController {
       fs.writeFile(fileName, miotSpec, 'utf8').then(() => {
         this.logger.debug('Successfully saved device miot spec!');
       }).catch((err) => {
-        this.logger.debug(`Could not save device miot spec! Error: ${err}`);
+        this.logger.debug(`Could not save device miot spec! Error: ${safeErrorSummary(err)}`);
       });
     }
   }
@@ -390,7 +391,7 @@ class miotPlatform {
       this.cachedAccessories = this.cachedAccessories.filter(item => item !== restoredAccessory); // remove the cached accessory from the list since the controller will remove it later.
     }
     newDevCtrl.setupController().catch(err => {
-      this.log.error(`[${deviceName}] Setup failed: ${err && err.stack ? err.stack : err}`);
+      this.log.error(`[${deviceName}] Setup failed: ${safeErrorSummary(err)}`);
     }); // begin the controller setup
   }
 

@@ -40,13 +40,14 @@ test('a successful action survives both a rejected follow-up poll and a synchron
   const { miot, device, start, traces } = fixture();
   device._registerForActionExecuted(start);
   miot.miotAction = async () => ({ code: 0 });
-  miot.pollProperties = async () => { await nextTurn(); throw new Error('poll timeout'); };
+  miot.pollProperties = async () => { await nextTurn(); throw Object.assign(new Error('poll timeout signed-url-secret'), { code: 'ETIMEDOUT' }); };
   assert.deepEqual(await device.fireAction(start), { code: 0 });
   await nextTurn();
-  assert.ok(traces.some(text => text.includes('poll timeout')));
-  miot.pollProperties = () => { throw new Error('sync failure'); };
+  assert.ok(traces.some(text => text.includes('Property poll after action executed failed: ETIMEDOUT')));
+  miot.pollProperties = () => { throw new Error('sync failure private-token'); };
   assert.deepEqual(await device.fireAction(start), { code: 0 });
-  assert.ok(traces.some(text => text.includes('sync failure')));
+  assert.ok(traces.some(text => text.includes('Property poll after action executed failed: request failed')));
+  assert.doesNotMatch(traces.join(' '), /signed-url-secret|private-token/);
   let recovered = false;
   miot.pollProperties = async () => { recovered = true; };
   await device.fireAction(start);
